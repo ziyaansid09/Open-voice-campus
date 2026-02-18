@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set title = "Admin Login - Open-Voice" %}
+
+{% block content %}
+  <div class="card">
+    <h1 class="h1">Admin Login</h1>
+    <p class="subtle">Enter the admin password to access dashboard.</p>
+
+    <form method="POST" action="{{ url_for('admin_login_post') }}" class="form">
+      <div class="field">
+        <label for="password">Admin Password</label>
+        <input id="password" name="password" type="password" required placeholder="Enter password" />
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% set title = "All Issues - Open-Voice" %}
+
+{% block content %}
+  <div class="card">
+    <div class="row-between">
+      <div>
+        <h1 class="h1">All Issues (Active + Resolved)</h1>
+        <p class="subtle">This page shows every issue stored in Firestore.</p>
+      </div>
+
+      {% if admin_protected %}
+      <form method="POST" action="{{ url_for('admin_logout') }}">
+        <button class="btn btn-secondary" type="submit">Logout</button>
+      </form>
+      {% endif %}
+    </div>
+
+    {% if issues|length == 0 %}
+      <div class="empty">No issues found.</div>
+    {% else %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Created At</th>
+              <th>Type</th>
+              <th>Department</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in issues %}
+              <tr>
+                <td class="mono">{{ i.created_at_fmt }}</td>
+                <td>{{ i.type }}</td>
+                <td>{{ i.department }}</td>
+                <td>{{ i.category }}</td>
+                <td class="desc">{{ i.description }}</td>
+                <td>
+                  {% if i.status == "Resolved" %}
+                    <span class="badge badge-resolved">Resolved</span>
+                  {% else %}
+                    <span class="badge badge-active">Active</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

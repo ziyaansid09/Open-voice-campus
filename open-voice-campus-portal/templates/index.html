@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% set title = "Student Portal - Open-Voice" %}
+
+{% block content %}
+  <div class="card">
+    <h1 class="h1">Submit a Complaint / Suggestion</h1>
+    <p class="subtle">
+      
+    </p>
+
+    <form method="POST" action="{{ url_for('submit') }}" class="form">
+      <div class="grid-2">
+        <div class="field">
+          <label for="type">Type</label>
+          <select id="type" name="type" required>
+            <option value="">-- Select --</option>
+            {% for val, label in types %}
+              <option value="{{ val }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="department">Department</label>
+          <select id="department" name="department" required>
+            <option value="">-- Select --</option>
+            {% for d in departments %}
+              <option value="{{ d }}">{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">-- Select Department first --</option>
+          </select>
+          <div class="hint">Category updates automatically based on Department.</div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" required placeholder="Describe the issue clearly..."></textarea>
+        </div>
+      </div>
+
+      <!-- Pass mapping to JS -->
+      <script>
+        window.DEPT_CATEGORIES = {{ dept_categories | tojson }};
+      </script>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+  </div>
+{% endblock %}
